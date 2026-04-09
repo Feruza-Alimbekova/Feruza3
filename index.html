@@ -1,0 +1,1803 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <title>Bilim_Start - Главная</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="образование, онлайн курсы, Bilim Start, Кыргызстан" name="keywords">
+    <meta content="Bilim_Start - ведущая онлайн-платформа образования в Кыргызстане" name="description">
+
+    <!-- Favicon -->
+    <link href="img/favicon.ico" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/animate/animate.min.css" rel="stylesheet">
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom Styles -->
+    <style>
+        :root {
+            --primary-dark: #3D5A80;
+            --primary: #98C1D9;
+            --secondary: #EE6C4D;
+            --light: #E0FBFC;
+            --dark: #293241;
+            --white: #ffffff;
+            --gray: #f8f9fa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.7;
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+
+        /* Spinner */
+        #spinner {
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity .5s ease-out, visibility 0s linear .5s;
+            z-index: 99999;
+        }
+
+        #spinner.show {
+            transition: opacity .5s ease-out, visibility 0s linear 0s;
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .spinner-border {
+            width: 3rem;
+            height: 3rem;
+            color: var(--primary-dark) !important;
+        }
+
+        /* Navbar */
+        .navbar {
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            padding: 0;
+        }
+
+        .navbar-brand {
+            padding: 15px 30px;
+        }
+
+        .navbar-brand h2 {
+            color: var(--primary-dark) !important;
+            font-weight: 800;
+            font-size: 1.8rem;
+        }
+
+        .navbar-brand i {
+            color: var(--secondary) !important;
+        }
+
+        .nav-link {
+            color: var(--dark) !important;
+            font-weight: 600;
+            padding: 25px 20px !important;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--secondary) !important;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            bottom: 15px;
+            left: 50%;
+            background-color: var(--secondary);
+            transition: all 0.3s;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 60%;
+        }
+
+        .dropdown-menu {
+            border: none;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            border-radius: 15px;
+            padding: 10px;
+        }
+
+        .dropdown-item {
+            padding: 12px 20px;
+            border-radius: 10px;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .dropdown-item:hover {
+            background-color: var(--light);
+            color: var(--primary-dark);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--secondary) 0%, #d45a3d 100%);
+            border: none;
+            color: white;
+            font-weight: 600;
+            padding: 15px 35px;
+            border-radius: 30px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(238, 108, 77, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(238, 108, 77, 0.4);
+            background: linear-gradient(135deg, #d45a3d 0%, var(--secondary) 100%);
+        }
+
+        .btn-light {
+            background: white;
+            color: var(--primary-dark);
+            font-weight: 600;
+            padding: 15px 35px;
+            border-radius: 30px;
+            border: 2px solid white;
+            transition: all 0.3s;
+        }
+
+        .btn-light:hover {
+            background: transparent;
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* Hero Carousel */
+        .header-carousel {
+            position: relative;
+        }
+
+        .header-carousel .owl-carousel-item {
+            position: relative;
+            height: 100vh;
+            min-height: 600px;
+        }
+
+        .header-carousel .owl-carousel-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .header-carousel .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(41, 50, 65, 0.9) 0%, rgba(61, 90, 128, 0.8) 100%);
+        }
+
+        .header-carousel .content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .header-carousel h5 {
+            color: var(--secondary);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-size: 1rem;
+            margin-bottom: 20px;
+            display: inline-block;
+            padding: 10px 25px;
+            background: rgba(238, 108, 77, 0.2);
+            border-radius: 30px;
+            border: 1px solid rgba(238, 108, 77, 0.3);
+        }
+
+        .header-carousel h1 {
+            color: white;
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 25px;
+            font-weight: 800;
+        }
+
+        .header-carousel p {
+            color: rgba(255,255,255,0.9);
+            font-size: 1.2rem;
+            margin-bottom: 35px;
+            max-width: 600px;
+        }
+
+        .header-carousel .btn {
+            margin-right: 15px;
+            margin-bottom: 10px;
+        }
+
+        /* Owl Carousel Dots */
+        .owl-dots {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .owl-dot span {
+            width: 12px !important;
+            height: 12px !important;
+            background: rgba(255,255,255,0.5) !important;
+            margin: 0 8px !important;
+        }
+
+        .owl-dot.active span {
+            background: var(--secondary) !important;
+            width: 30px !important;
+        }
+
+        /* Section Title */
+        .section-title {
+            display: inline-block;
+            background: linear-gradient(120deg, var(--light) 0%, var(--white) 100%);
+            color: var(--primary-dark);
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            border: 2px solid var(--primary);
+        }
+
+        .text-center .section-title {
+            background: linear-gradient(120deg, var(--light) 0%, var(--white) 100%);
+        }
+
+        /* Service Cards */
+        .service-item {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            transition: all 0.4s;
+            border: none;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-dark), var(--secondary));
+            transform: scaleX(0);
+            transition: transform 0.4s;
+        }
+
+        .service-item:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+        }
+
+        .service-item:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-item i {
+            font-size: 3.5rem;
+            background: linear-gradient(135deg, var(--primary-dark), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 25px;
+            display: inline-block;
+        }
+
+        .service-item h5 {
+            color: var(--dark);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .service-item p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--dark) 100%);
+            padding: 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stats-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 50%;
+        }
+
+        .stat-item {
+            text-align: center;
+            color: white;
+            padding: 20px;
+        }
+
+        .stat-icon {
+            font-size: 3rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            display: block;
+            margin-bottom: 10px;
+            color: var(--light);
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+
+        /* About Section */
+        .about-section {
+            position: relative;
+        }
+
+        .about-img-wrapper {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(61, 90, 128, 0.2);
+        }
+
+        .about-img-wrapper::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            width: 100px;
+            height: 100px;
+            background: var(--secondary);
+            border-radius: 50%;
+            opacity: 0.2;
+            z-index: -1;
+        }
+
+        .about-img-wrapper::after {
+            content: '';
+            position: absolute;
+            bottom: -30px;
+            left: -30px;
+            width: 150px;
+            height: 150px;
+            border: 3px solid var(--primary);
+            border-radius: 20px;
+            z-index: -1;
+        }
+
+        .about-list {
+            margin-top: 30px;
+        }
+
+        .about-list-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .about-list-item i {
+            color: var(--secondary);
+            font-size: 1.2rem;
+            margin-right: 15px;
+            width: 30px;
+            height: 30px;
+            background: var(--light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Categories */
+        .category-card {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            display: block;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            transition: all 0.4s;
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        .category-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .category-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .category-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(41, 50, 65, 0.9), transparent);
+            padding: 30px 20px 20px;
+            color: white;
+        }
+
+        .category-info {
+            background: white;
+            padding: 15px 25px;
+            border-radius: 30px;
+            display: inline-block;
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .category-card:hover .category-info {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .category-card:hover .category-info h5,
+        .category-card:hover .category-info small {
+            color: white;
+        }
+
+        .category-info h5 {
+            margin: 0;
+            color: var(--dark);
+            font-size: 1.1rem;
+        }
+
+        .category-info small {
+            color: var(--secondary);
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        /* Courses */
+        .course-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            transition: all 0.4s;
+            height: 100%;
+            position: relative;
+        }
+
+        .course-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+        }
+
+        .course-image {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .course-image img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .course-card:hover .course-image img {
+            transform: scale(1.1);
+        }
+
+        .course-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--secondary);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .course-badge.bestseller {
+            background: #28a745;
+        }
+
+        .course-actions {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 20px;
+            background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+            display: flex;
+            justify-content: center;
+            gap: 0;
+            opacity: 0;
+            transition: all 0.3s;
+        }
+
+        .course-card:hover .course-actions {
+            opacity: 1;
+        }
+
+        .course-actions .btn {
+            border-radius: 0;
+            padding: 10px 25px;
+            font-size: 0.9rem;
+        }
+
+        .course-actions .btn:first-child {
+            border-radius: 25px 0 0 25px;
+            border-right: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .course-actions .btn:last-child {
+            border-radius: 0 25px 25px 0;
+        }
+
+        .course-content {
+            padding: 25px;
+        }
+
+        .course-price {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+
+        .course-rating {
+            color: #ffc107;
+            margin-bottom: 15px;
+        }
+
+        .course-rating small {
+            color: #666;
+            margin-left: 5px;
+        }
+
+        .course-title {
+            font-size: 1.2rem;
+            color: var(--dark);
+            margin-bottom: 20px;
+            line-height: 1.4;
+            font-weight: 600;
+        }
+
+        .course-meta {
+            display: flex;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+            margin-top: auto;
+        }
+
+        .course-meta-item {
+            flex: 1;
+            text-align: center;
+            padding: 10px;
+            font-size: 0.85rem;
+            color: #666;
+            border-right: 1px solid #eee;
+        }
+
+        .course-meta-item:last-child {
+            border-right: none;
+        }
+
+        .course-meta-item i {
+            color: var(--primary-dark);
+            margin-right: 5px;
+        }
+
+        /* Team */
+        .team-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            transition: all 0.4s;
+            text-align: center;
+        }
+
+        .team-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+        }
+
+        .team-image {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .team-image img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .team-card:hover .team-image img {
+            transform: scale(1.1);
+        }
+
+        .team-social {
+            position: absolute;
+            bottom: -50px;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(61, 90, 128, 0.95), transparent);
+            padding: 30px 20px 20px;
+            transition: bottom 0.4s;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .team-card:hover .team-social {
+            bottom: 0;
+        }
+
+        .team-social a {
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-dark);
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .team-social a:hover {
+            background: var(--secondary);
+            color: white;
+            transform: translateY(-5px);
+        }
+
+        .team-info {
+            padding: 25px;
+        }
+
+        .team-info h5 {
+            color: var(--dark);
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+
+        .team-info small {
+            color: var(--secondary);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        /* Testimonials */
+        .testimonial-section {
+            background: linear-gradient(135deg, var(--gray) 0%, white 100%);
+        }
+
+        .testimonial-item {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            margin: 20px;
+            text-align: center;
+            transition: all 0.4s;
+        }
+
+        .testimonial-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.1);
+        }
+
+        .testimonial-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--light);
+            margin-bottom: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .testimonial-item h5 {
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+
+        .testimonial-item .profession {
+            color: var(--secondary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .testimonial-text {
+            background: var(--light);
+            padding: 25px;
+            border-radius: 15px;
+            position: relative;
+            margin-top: 20px;
+        }
+
+        .testimonial-text::before {
+            content: '"';
+            font-size: 4rem;
+            color: var(--primary);
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            font-family: serif;
+            line-height: 1;
+        }
+
+        .testimonial-text p {
+            margin: 0;
+            color: #555;
+            font-style: italic;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, var(--dark) 0%, #1a1a2e 100%);
+            color: white;
+            position: relative;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-dark), var(--secondary), var(--primary));
+        }
+
+        .footer h4 {
+            color: var(--light);
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .footer h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--secondary);
+            border-radius: 2px;
+        }
+
+        .footer-link {
+            display: block;
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            margin-bottom: 12px;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .footer-link:hover {
+            color: var(--secondary);
+            padding-left: 10px;
+        }
+
+        .footer-contact {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .footer-contact i {
+            color: var(--secondary);
+            margin-right: 15px;
+            margin-top: 5px;
+            font-size: 1.1rem;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .footer-social a {
+            width: 45px;
+            height: 45px;
+            border: 2px solid rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .footer-social a:hover {
+            background: var(--secondary);
+            border-color: var(--secondary);
+            transform: translateY(-5px);
+        }
+
+        .gallery-img {
+            border-radius: 10px;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 3px solid rgba(255,255,255,0.1);
+        }
+
+        .gallery-img:hover {
+            transform: scale(1.1);
+            border-color: var(--secondary);
+        }
+
+        .newsletter-form {
+            position: relative;
+        }
+
+        .newsletter-input {
+            width: 100%;
+            padding: 15px 20px;
+            border-radius: 30px;
+            border: none;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            font-size: 1rem;
+        }
+
+        .newsletter-input::placeholder {
+            color: rgba(255,255,255,0.6);
+        }
+
+        .newsletter-btn {
+            position: absolute;
+            right: 5px;
+            top: 5px;
+            bottom: 5px;
+            padding: 0 25px;
+            border-radius: 25px;
+            border: none;
+            background: var(--secondary);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .newsletter-btn:hover {
+            background: #d45a3d;
+        }
+
+        .copyright {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 30px;
+            margin-top: 50px;
+        }
+
+        .footer-menu {
+            display: flex;
+            gap: 20px;
+            justify-content: flex-end;
+        }
+
+        .footer-menu a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-menu a:hover {
+            color: var(--secondary);
+        }
+
+        /* Back to Top */
+        .back-to-top {
+            position: fixed;
+            display: none;
+            right: 30px;
+            bottom: 30px;
+            z-index: 99;
+            width: 50px;
+            height: 50px;
+            background: var(--secondary);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(238, 108, 77, 0.3);
+        }
+
+        .back-to-top:hover {
+            background: var(--primary-dark);
+            transform: translateY(-5px);
+        }
+
+        /* Responsive */
+        @media (max-width: 991px) {
+            .header-carousel h1 {
+                font-size: 2.5rem;
+            }
+            
+            .navbar-collapse {
+                background: white;
+                padding: 20px;
+                border-radius: 0 0 20px 20px;
+                box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            }
+            
+            .nav-link::after {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-carousel h1 {
+                font-size: 2rem;
+            }
+            
+            .stat-number {
+                font-size: 2rem;
+            }
+            
+            .footer-menu {
+                justify-content: center;
+                margin-top: 20px;
+            }
+        }
+
+        /* Animation classes */
+        .wow {
+            visibility: hidden;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Spinner Start -->
+    <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+        <div class="spinner-border" role="status">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+    </div>
+    <!-- Spinner End -->
+
+
+    <!-- Navbar Start -->
+    <nav class="navbar navbar-expand-lg bg-white navbar-light sticky-top">
+        <div class="container-fluid">
+            <a href="index.html" class="navbar-brand d-flex align-items-center">
+                <h2 class="m-0"><i class="fa fa-graduation-cap me-3"></i>Bilim_Start</h2>
+            </a>
+            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <div class="navbar-nav ms-auto">
+                    <a href="index.html" class="nav-item nav-link active">Главная</a>
+                    <a href="about.html" class="nav-item nav-link">О нас</a>
+                    <a href="courses.html" class="nav-item nav-link">Курсы</a>
+                    <div class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Страницы</a>
+                        <div class="dropdown-menu fade-down m-0">
+                            <a href="team.html" class="dropdown-item">Наша команда</a>
+                            <a href="testimonial.html" class="dropdown-item">Отзывы</a>
+                        </div>
+                    </div>
+                    <a href="contact.html" class="nav-item nav-link">Контакты</a>
+                </div>
+                <a href="#" class="btn btn-primary ms-lg-4 d-none d-lg-block">Присоединиться<i class="fa fa-arrow-right ms-2"></i></a>
+            </div>
+        </div>
+    </nav>
+    <!-- Navbar End -->
+
+
+    <!-- Carousel Start -->
+    <div class="container-fluid p-0 mb-5">
+        <div class="owl-carousel header-carousel position-relative">
+            <div class="owl-carousel-item">
+                <img src="img/carousel-1.jpg" alt="">
+                <div class="overlay"></div>
+                <div class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center">
+                    <div class="container">
+                        <div class="row justify-content-start">
+                            <div class="col-lg-8">
+                                <div class="content">
+                                    <h5 class="animated slideInDown">Лучшие онлайн-курсы</h5>
+                                    <h1 class="animated slideInDown">Ведущая онлайн-платформа Кыргызстана</h1>
+                                    <p class="animated slideInDown">Bilim_Start — популярная образовательная платформа с качественными курсами и тысячами студентов по всей стране.</p>
+                                    <div class="animated slideInUp">
+                                        <a href="#" class="btn btn-primary">Подробнее</a>
+                                        <a href="#" class="btn btn-light">Начать обучение</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="owl-carousel-item">
+                <img src="img/carousel-2.jpg" alt="">
+                <div class="overlay"></div>
+                <div class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center">
+                    <div class="container">
+                        <div class="row justify-content-start">
+                            <div class="col-lg-8">
+                                <div class="content">
+                                    <h5 class="animated slideInDown">Образование будущего</h5>
+                                    <h1 class="animated slideInDown">Получайте знания, не выходя из дома</h1>
+                                    <p class="animated slideInDown">Современные курсы от экспертов. Гибкий график, международные сертификаты и поддержка 24/7.</p>
+                                    <div class="animated slideInUp">
+                                        <a href="#" class="btn btn-primary">Подробнее</a>
+                                        <a href="#" class="btn btn-light">Начать обучение</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Carousel End -->
+
+
+    <!-- Stats Start -->
+    <div class="container-fluid stats-section">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="stat-item">
+                        <i class="fas fa-users stat-icon"></i>
+                        <span class="stat-number counter" data-target="15000">0</span>
+                        <span class="stat-label">Студентов</span>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.2s">
+                    <div class="stat-item">
+                        <i class="fas fa-book-open stat-icon"></i>
+                        <span class="stat-number counter" data-target="120">0</span>
+                        <span class="stat-label">Курсов</span>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
+                    <div class="stat-item">
+                        <i class="fas fa-chalkboard-teacher stat-icon"></i>
+                        <span class="stat-number counter" data-target="50">0</span>
+                        <span class="stat-label">Преподавателей</span>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.4s">
+                    <div class="stat-item">
+                        <i class="fas fa-star stat-icon"></i>
+                        <span class="stat-number counter" data-target="98">0</span>
+                        <span class="stat-label">% Успеха</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Stats End -->
+
+
+    <!-- Service Start -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="text-center wow fadeInUp" data-wow-delay="0.1s">
+                <h6 class="section-title">Наши преимущества</h6>
+                <h2 class="mb-5">Почему выбирают Bilim_Start</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-3 col-sm-6 wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="service-item">
+                        <i class="fa fa-graduation-cap"></i>
+                        <h5>Опытные преподаватели</h5>
+                        <p>У нас работают замечательные преподаватели, готовые обучать вас с удовольствием</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-sm-6 wow fadeInUp" data-wow-delay="0.3s">
+                    <div class="service-item">
+                        <i class="fa fa-globe"></i>
+                        <h5>Онлайн-занятия</h5>
+                        <p>Удобные онлайн-занятия, которые можно проходить в любое время</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-sm-6 wow fadeInUp" data-wow-delay="0.5s">
+                    <div class="service-item">
+                        <i class="fa fa-home"></i>
+                        <h5>Домашние проекты</h5>
+                        <p>Практические проекты, которые можно выполнять прямо у себя дома</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-sm-6 wow fadeInUp" data-wow-delay="0.7s">
+                    <div class="service-item">
+                        <i class="fa fa-book-open"></i>
+                        <h5>Библиотека книг</h5>
+                        <p>Доступ к обширной библиотеке с большим количеством учебных материалов</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Service End -->
+
+
+    <!-- About Start -->
+    <div class="container-xxl py-5 about-section">
+        <div class="container">
+            <div class="row g-5 align-items-center">
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="about-img-wrapper">
+                        <img class="img-fluid w-100" src="img/about.jpg" alt="О Bilim Start" style="min-height: 400px; object-fit: cover;">
+                    </div>
+                </div>
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.3s">
+                    <h6 class="section-title">О нас</h6>
+                    <h2 class="mb-4">Добро пожаловать в Bilim_Start</h2>
+                    <p class="mb-4">
+                        Хотите освоить новый навык, обучить команду или поделиться знаниями — вы в правильном месте. 
+                        Как лидер онлайн-обучения, мы помогаем достигать целей и трансформировать жизнь к лучшему.
+                    </p>
+                    <p class="mb-4">
+                        Мы стремимся улучшать жизнь людей через образование. Наши курсы разработаны экспертами 
+                        и актуальны для современного рынка труда.
+                    </p>
+                    <div class="row gy-2 gx-4 about-list">
+                        <div class="col-sm-6">
+                            <div class="about-list-item">
+                                <i class="fa fa-check"></i>
+                                <span>Опытные преподаватели</span>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="about-list-item">
+                                <i class="fa fa-check"></i>
+                                <span>Онлайн-занятия</span>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="about-list-item">
+                                <i class="fa fa-check"></i>
+                                <span>Международный сертификат</span>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="about-list-item">
+                                <i class="fa fa-check"></i>
+                                <span>Профессиональное управление</span>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="about-list-item">
+                                <i class="fa fa-check"></i>
+                                <span>Регулярность обучения</span>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="about-list-item">
+                                <i class="fa fa-check"></i>
+                                <span>Успешное завершение</span>
+                            </div>
+                        </div>
+                    </div>
+                    <a class="btn btn-primary py-3 px-5 mt-4" href="about.html">Подробнее</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- About End -->
+
+
+    <!-- Categories Start -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="text-center wow fadeInUp" data-wow-delay="0.1s">
+                <h6 class="section-title">Категории</h6>
+                <h2 class="mb-5">Направления обучения</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-7 col-md-6">
+                    <div class="row g-4">
+                        <div class="col-12 wow zoomIn" data-wow-delay="0.1s">
+                            <a class="category-card d-block" href="#" style="height: 250px;">
+                                <img src="img/cat-1.jpg" alt="Веб-дизайн">
+                                <div class="category-info">
+                                    <h5>Веб-дизайн</h5>
+                                    <small>49 курсов</small>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-lg-6 col-md-12 wow zoomIn" data-wow-delay="0.3s">
+                            <a class="category-card d-block" href="#" style="height: 250px;">
+                                <img src="img/cat-2.jpg" alt="Графический дизайн">
+                                <div class="category-info">
+                                    <h5>Графический дизайн</h5>
+                                    <small>49 курсов</small>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-lg-6 col-md-12 wow zoomIn" data-wow-delay="0.5s">
+                            <a class="category-card d-block" href="#" style="height: 250px;">
+                                <img src="img/cat-3.jpg" alt="Видеомонтаж">
+                                <div class="category-info">
+                                    <h5>Видеомонтаж</h5>
+                                    <small>49 курсов</small>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-5 col-md-6 wow zoomIn" data-wow-delay="0.7s">
+                    <a class="category-card d-block" href="#" style="height: 100%; min-height: 520px;">
+                        <img src="img/cat-4.jpg" alt="Онлайн-маркетинг">
+                        <div class="category-info">
+                            <h5>Онлайн-маркетинг</h5>
+                            <small>49 курсов</small>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Categories End -->
+
+
+    <!-- Courses Start -->
+    <div class="container-xxl py-5" style="background: var(--gray);">
+        <div class="container">
+            <div class="text-center wow fadeInUp" data-wow-delay="0.1s">
+                <h6 class="section-title">Курсы</h6>
+                <h2 class="mb-5">Популярные курсы</h2>
+            </div>
+            <div class="row g-4 justify-content-center">
+                <!-- Курс 1 -->
+                <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="course-card">
+                        <div class="course-image">
+                            <img src="img/course-1.jpg" alt="Веб-дизайн">
+                            <span class="course-badge bestseller">Бестселлер</span>
+                            <div class="course-actions">
+                                <a href="#" class="btn btn-primary">Подробнее</a>
+                                <a href="#" class="btn btn-primary">Записаться</a>
+                            </div>
+                        </div>
+                        <div class="course-content">
+                            <div class="course-price">₽4 999</div>
+                            <div class="course-rating">
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <small>(123 отзыва)</small>
+                            </div>
+                            <h5 class="course-title">Веб-дизайн и разработка для начинающих</h5>
+                            <div class="course-meta">
+                                <div class="course-meta-item">
+                                    <i class="fa fa-user-tie"></i>Swathi
+                                </div>
+                                <div class="course-meta-item">
+                                    <i class="fa fa-clock"></i>1.5 ч
+                                </div>
+                                <div class="course-meta-item">
+                                    <i class="fa fa-user"></i>80
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Курс 2 -->
+                <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
+                    <div class="course-card">
+                        <div class="course-image">
+                            <img src="img/course-2.jpg" alt="Графический дизайн">
+                            <span class="course-badge">Новинка</span>
+                            <div class="course-actions">
+                                <a href="#" class="btn btn-primary">Подробнее</a>
+                                <a href="#" class="btn btn-primary">Записаться</a>
+                            </div>
+                        </div>
+                        <div class="course-content">
+                            <div class="course-price">₽3 999</div>
+                            <div class="course-rating">
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star-half-alt"></i>
+                                <small>(98 отзывов)</small>
+                            </div>
+                            <h5 class="course-title">Графический дизайн и видеомонтаж</h5>
+                            <div class="course-meta">
+                                <div class="course-meta-item">
+                                    <i class="fa fa-user-tie"></i>Sireesha
+                                </div>
+                                <div class="course-meta-item">
+                                    <i class="fa fa-clock"></i>2.5 ч
+                                </div>
+                                <div class="course-meta-item">
+                                    <i class="fa fa-user"></i>120
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Курс 3 -->
+                <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.5s">
+                    <div class="course-card">
+                        <div class="course-image">
+                            <img src="img/course-3.jpg" alt="Маркетинг">
+                            <span class="course-badge">Популярный</span>
+                            <div class="course-actions">
+                                <a href="#" class="btn btn-primary">Подробнее</a>
+                                <a href="#" class="btn btn-primary">Записаться</a>
+                            </div>
+                        </div>
+                        <div class="course-content">
+                            <div class="course-price">₽2 999</div>
+                            <div class="course-rating">
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <small>(156 отзывов)</small>
+                            </div>
+                            <h5 class="course-title">Онлайн-маркетинг для начинающих</h5>
+                            <div class="course-meta">
+                                <div class="course-meta-item">
+                                    <i class="fa fa-user-tie"></i>VS Kishore
+                                </div>
+                                <div class="course-meta-item">
+                                    <i class="fa fa-clock"></i>2 ч
+                                </div>
+                                <div class="course-meta-item">
+                                    <i class="fa fa-user"></i>50
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-5 wow fadeInUp" data-wow-delay="0.1s">
+                <a href="courses.html" class="btn btn-primary py-3 px-5">Все курсы<i class="fa fa-arrow-right ms-2"></i></a>
+            </div>
+        </div>
+    </div>
+    <!-- Courses End -->
+
+
+    <!-- Team Start -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="text-center wow fadeInUp" data-wow-delay="0.1s">
+                <h6 class="section-title">Наша команда</h6>
+                <h2 class="mb-5">Опытные преподаватели</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="team-card">
+                        <div class="team-image">
+                            <img src="img/team-1.jpg" alt="Ivan">
+                            <div class="team-social">
+                                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            </div>
+                        </div>
+                        <div class="team-info">
+                            <h5>Ivan</h5>
+                            <small>Старший тренер</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
+                    <div class="team-card">
+                        <div class="team-image">
+                            <img src="img/team-2.jpg" alt="Nastya">
+                            <div class="team-social">
+                                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            </div>
+                        </div>
+                        <div class="team-info">
+                            <h5>Nastya</h5>
+                            <small>Младший тренер</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.5s">
+                    <div class="team-card">
+                        <div class="team-image">
+                            <img src="img/team-3.jpg" alt="Alex">
+                            <div class="team-social">
+                                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            </div>
+                        </div>
+                        <div class="team-info">
+                            <h5>Alex</h5>
+                            <small>Помощник менеджера</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.7s">
+                    <div class="team-card">
+                        <div class="team-image">
+                            <img src="img/team-4.jpg" alt="Masha">
+                            <div class="team-social">
+                                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            </div>
+                        </div>
+                        <div class="team-info">
+                            <h5>Masha</h5>
+                            <small>Исполнительный директор</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Team End -->
+
+
+    <!-- Testimonial Start -->
+    <div class="container-xxl py-5 testimonial-section">
+        <div class="container">
+            <div class="text-center wow fadeInUp" data-wow-delay="0.1s">
+                <h6 class="section-title">Отзывы</h6>
+                <h2 class="mb-5">Что говорят наши студенты</h2>
+            </div>
+            <div class="owl-carousel testimonial-carousel wow fadeInUp" data-wow-delay="0.1s">
+                <div class="testimonial-item">
+                    <img class="testimonial-img" src="img/testimonial-1.jpg" alt="Priya">
+                    <h5>Priya</h5>
+                    <span class="profession">Студент</span>
+                    <div class="testimonial-text">
+                        <p>Отличная платформа для изучения новых онлайн-курсов. Преподаватели очень внимательные, материал подается доступно!</p>
+                    </div>
+                </div>
+                <div class="testimonial-item">
+                    <img class="testimonial-img" src="img/testimonial-2.jpg" alt="Tarun Sai">
+                    <h5>Tarun Sai</h5>
+                    <span class="profession">Сотрудник</span>
+                    <div class="testimonial-text">
+                        <p>Прекрасная платформа для получения навыков. Благодаря Bilim_Start я сменил профессию и нашел работу мечты.</p>
+                    </div>
+                </div>
+                <div class="testimonial-item">
+                    <img class="testimonial-img" src="img/testimonial-3.jpg" alt="Prasad">
+                    <h5>Prasad</h5>
+                    <span class="profession">Студент</span>
+                    <div class="testimonial-text">
+                        <p>Лучшая платформа для повышения знаний. Гибкий график и качественный контент — именно то, что нужно!</p>
+                    </div>
+                </div>
+                <div class="testimonial-item">
+                    <img class="testimonial-img" src="img/testimonial-4.jpg" alt="Sravya">
+                    <h5>Sravya</h5>
+                    <span class="profession">Профессионал</span>
+                    <div class="testimonial-text">
+                        <p>Потрясающая платформа для изучения инновационных курсов. Сертификат помог получить повышение на работе!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Testimonial End -->
+
+
+    <!-- Newsletter Start -->
+    <div class="container-xxl py-5" style="background: linear-gradient(135deg, var(--primary-dark) 0%, var(--dark) 100%);">
+        <div class="container">
+            <div class="row g-5 align-items-center">
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s">
+                    <h2 class="text-white mb-3">Подпишитесь на рассылку</h2>
+                    <p class="text-white-50 mb-0">Получайте актуальную информацию о новых курсах, акциях и бесплатных вебинарах.</p>
+                </div>
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.3s">
+                    <form class="newsletter-form">
+                        <input type="email" class="newsletter-input" placeholder="Введите ваш email">
+                        <button type="submit" class="newsletter-btn">Подписаться</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Newsletter End -->
+
+
+    <!-- Footer Start -->
+    <div class="container-fluid footer pt-5">
+        <div class="container py-5">
+            <div class="row g-5">
+                <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+                    <h4>Быстрые ссылки</h4>
+                    <a href="about.html" class="footer-link">О нас</a>
+                    <a href="contact.html" class="footer-link">Контакты</a>
+                    <a href="#" class="footer-link">Политика конфиденциальности</a>
+                    <a href="#" class="footer-link">Условия использования</a>
+                    <a href="#" class="footer-link">Вопросы и ответы</a>
+                </div>
+                <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.2s">
+                    <h4>Контакты</h4>
+                    <div class="footer-contact">
+                        <i class="fa fa-map-marker-alt"></i>
+                        <span>Ош, Кыргызстан</span>
+                    </div>
+                    <div class="footer-contact">
+                        <i class="fa fa-phone-alt"></i>
+                        <span>+996 700 082 500</span>
+                    </div>
+                    <div class="footer-contact">
+                        <i class="fa fa-envelope"></i>
+                        <span>bilim_start@gmail.com</span>
+                    </div>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
+                    <h4>Галерея</h4>
+                    <div class="row g-2 pt-2">
+                        <div class="col-4">
+                            <img class="img-fluid gallery-img" src="img/course-1.jpg" alt="">
+                        </div>
+                        <div class="col-4">
+                            <img class="img-fluid gallery-img" src="img/course-2.jpg" alt="">
+                        </div>
+                        <div class="col-4">
+                            <img class="img-fluid gallery-img" src="img/course-3.jpg" alt="">
+                        </div>
+                        <div class="col-4">
+                            <img class="img-fluid gallery-img" src="img/course-2.jpg" alt="">
+                        </div>
+                        <div class="col-4">
+                            <img class="img-fluid gallery-img" src="img/course-3.jpg" alt="">
+                        </div>
+                        <div class="col-4">
+                            <img class="img-fluid gallery-img" src="img/course-1.jpg" alt="">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.4s">
+                    <h4>О платформе</h4>
+                    <p style="color: rgba(255,255,255,0.7); line-height: 1.8;">
+                        Bilim_Start — ведущая образовательная платформа Кыргызстана. 
+                        Мы предоставляем качественное онлайн-образование для всех желающих.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="copyright">
+                <div class="row">
+                    <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                        &copy; <a href="#" style="color: var(--secondary); text-decoration: none;">Bilim_Start</a>, Все права защищены.
+                        <br>
+                        Разработано <a href="#" style="color: var(--secondary); text-decoration: none;">VSK</a>
+                    </div>
+                    <div class="col-md-6 text-center text-md-end">
+                        <div class="footer-menu">
+                            <a href="index.html">Главная</a>
+                            <a href="#">Cookies</a>
+                            <a href="#">Помощь</a>
+                            <a href="#">Вопросы</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Footer End -->
+
+
+    <!-- Back to Top -->
+    <button class="back-to-top"><i class="bi bi-arrow-up"></i></button>
+
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/wow/wow.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+
+    <!-- Template Javascript -->
+    <script>
+        // Spinner
+        $(window).on('load', function () {
+            $('#spinner').removeClass('show');
+        });
+
+        // WOW Init
+        new WOW().init();
+
+        // Header Carousel
+        $('.header-carousel').owlCarousel({
+            autoplay: true,
+            smartSpeed: 1500,
+            items: 1,
+            dots: true,
+            loop: true,
+            nav: false,
+            animateOut: 'fadeOut'
+        });
+
+        // Testimonial Carousel
+        $('.testimonial-carousel').owlCarousel({
+            autoplay: true,
+            smartSpeed: 1000,
+            center: true,
+            margin: 30,
+            dots: true,
+            loop: true,
+            nav: false,
+            responsive: {
+                0: { items: 1 },
+                768: { items: 2 },
+                992: { items: 3 }
+            }
+        });
+
+        // Counter Animation
+        function animateCounter(el) {
+            const target = parseInt(el.getAttribute('data-target'));
+            const duration = 2000;
+            const step = target / (duration / 16);
+            let current = 0;
+            
+            const timer = setInterval(() => {
+                current += step;
+                if (current >= target) {
+                    el.textContent = target.toLocaleString();
+                    clearInterval(timer);
+                } else {
+                    el.textContent = Math.floor(current).toLocaleString();
+                }
+            }, 16);
+        }
+
+        // Trigger counters when in viewport
+        const observerOptions = { threshold: 0.5 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counters = entry.target.querySelectorAll('.counter');
+                    counters.forEach(counter => {
+                        if (!counter.classList.contains('counted')) {
+                            animateCounter(counter);
+                            counter.classList.add('counted');
+                        }
+                    });
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.stats-section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Back to top button
+        $(window).scroll(function () {
+            if ($(this).scrollTop() > 300) {
+                $('.back-to-top').fadeIn('slow');
+            } else {
+                $('.back-to-top').fadeOut('slow');
+            }
+        });
+        
+        $('.back-to-top').click(function () {
+            $('html, body').animate({scrollTop: 0}, 1500, 'easeInOutExpo');
+            return false;
+        });
+
+        // Smooth scrolling
+        $('a[href^="#"]').on('click', function (e) {
+            if (this.hash !== '') {
+                e.preventDefault();
+                $('html, body').animate({
+                    scrollTop: $(this.hash).offset().top - 70
+                }, 1500, 'easeInOutExpo');
+            }
+        });
+
+        // Navbar on scroll
+        $(window).scroll(function () {
+            if ($(this).scrollTop() > 100) {
+                $('.navbar').addClass('shadow-sm');
+            } else {
+                $('.navbar').removeClass('shadow-sm');
+            }
+        });
+    </script>
+</body>
+
+</html>
